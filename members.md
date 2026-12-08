@@ -47,6 +47,12 @@ members:
     role: 队长
     github: AkiraSalvare
     photo: https://github.com/AkiraSalvare.png?size=400
+  - name: 邹柠灿
+    en: Zou Ning Can
+    cohort: 2026
+    major: 计算与智能创新学院--人工智能
+    github: zouningcan
+    photo: https://github.com/zouningcan.png?size=400
 ---
 
 <MembersPage />
