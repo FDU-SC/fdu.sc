@@ -47,6 +47,12 @@ members:
     role: 队长
     github: AkiraSalvare
     photo: https://github.com/AkiraSalvare.png?size=400
+  - name: 俞舜云
+    en: CloudingYu
+    cohort: 2024
+    major: 计算机科学与技术（拔尖人才试验班）
+    github: cloudingyu
+    photo: https://github.com/cloudingyu.png?size=400
 ---
 
 <MembersPage />
