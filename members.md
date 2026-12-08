@@ -48,7 +48,7 @@ members:
     github: AkiraSalvare
     photo: https://github.com/AkiraSalvare.png?size=400
   - name: 朱程炀
-    en: Zhu Chengyang
+    en: Zecyel
     cohort: 2023
     major: 计算机科学与技术（拔尖人才班）
     focus: [HPC, 性能分析, Slurm]
