@@ -47,6 +47,12 @@ members:
     role: 队长
     github: AkiraSalvare
     photo: https://github.com/AkiraSalvare.png?size=400
+  - name: 卢修齐
+    en: 2h1p1ng
+    cohort: 2024
+    major: 信息安全
+    github: zhi-ping
+    photo: https://github.com/zhi-ping.png?size=400
 ---
 
 <MembersPage />
