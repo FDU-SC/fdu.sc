@@ -47,6 +47,10 @@ members:
     role: 队长
     github: AkiraSalvare
     photo: https://github.com/AkiraSalvare.png?size=400
+  - name: 李睿洋
+    cohort: 2024
+    github: ryannyui
+    photo: https://github.com/ryannyui.png?size=400
 ---
 
 <MembersPage />
