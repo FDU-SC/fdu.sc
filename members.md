@@ -80,6 +80,9 @@ members:
     cohort: 2024
     github: youwike233
     photo: https://avatars.githubusercontent.com/u/64507404?v=4&size=400
+  - name: 吕茂锋
+    cohort: 2024
+    major: 计算机科学与技术
 ---
 
 <MembersPage />
