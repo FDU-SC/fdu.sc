@@ -5,7 +5,7 @@ const { frontmatter } = useData()
 </script>
 
 <template>
-  <div class="ContactPage">
+  <div class="ContactPage site-page">
     <h1>{{ frontmatter.title }}</h1>
     <p class="lead">{{ frontmatter.description }}</p>
 
@@ -29,12 +29,6 @@ const { frontmatter } = useData()
 </template>
 
 <style scoped>
-.ContactPage {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 48px 24px 128px;
-}
-
 h1 {
   font-size: 40px;
   line-height: 1.15;
@@ -97,10 +91,6 @@ a:hover {
 }
 
 @media (min-width: 640px) {
-  .ContactPage {
-    padding: 80px 48px 160px;
-  }
-
   h1 {
     font-size: 56px;
   }

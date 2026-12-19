@@ -3,6 +3,8 @@
    of a smoke tunnel. Links keep 4.5:1 or better against the page in both
    themes, and so does white text on the buttons. */
 :root {
+  --site-gutter: 1rem;
+
   /* The nav logo is the Fudan seal × FDUSC wordmark lockup, drawn without
      padding: the seal is this tall, the wordmark half of it. */
   --vp-nav-logo-height: 30px;
@@ -18,6 +20,39 @@
   --vp-c-brand-2: #3f71cb;
   --vp-c-brand-3: #255cc2;
   --vp-c-brand-soft: rgba(63, 113, 203, 0.18);
+}
+
+.VPNavBar:not(.home),
+.site-page {
+  --vp-layout-max-width: 100rem;
+}
+
+.site-page {
+  width: 100%;
+  max-width: var(--vp-layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+  padding-block: 48px 128px;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --site-gutter: 1.5rem;
+  }
+
+  .site-page {
+    padding-block: 80px 160px;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --site-gutter: 2rem;
+  }
+}
+
+.VPNavBar:not(.home) .wrapper {
+  padding-inline-start: var(--site-gutter);
 }
 
 .VPNavBarTitle .title .logo {

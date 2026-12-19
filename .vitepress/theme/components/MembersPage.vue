@@ -72,7 +72,7 @@ const HOME = 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2c2.8 2.7 4.2 6
 </script>
 
 <template>
-  <div class="MembersPage">
+  <div class="MembersPage site-page">
     <header class="head">
       <h1 class="title">{{ frontmatter.title }}</h1>
       <p v-if="frontmatter.description" class="lead">{{ frontmatter.description }}</p>
@@ -173,19 +173,6 @@ const HOME = 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2c2.8 2.7 4.2 6
 </template>
 
 <style scoped>
-/* Same measure and header as the blog index, so the two read as siblings. */
-.MembersPage {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 48px 24px 128px;
-}
-
-@media (min-width: 640px) {
-  .MembersPage {
-    padding: 80px 48px 160px;
-  }
-}
-
 /* ---- header ---- */
 
 .title {

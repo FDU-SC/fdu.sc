@@ -45,7 +45,7 @@ const years = computed(() => {
 </script>
 
 <template>
-  <div class="BlogIndex">
+  <div class="BlogIndex site-page">
     <header class="head">
       <div class="head-text">
         <h1 class="title">{{ frontmatter.title }}</h1>
@@ -89,18 +89,6 @@ const years = computed(() => {
 </template>
 
 <style scoped>
-.BlogIndex {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 48px 24px 128px;
-}
-
-@media (min-width: 640px) {
-  .BlogIndex {
-    padding: 80px 48px 160px;
-  }
-}
-
 /* ---- header ---- */
 
 .head {
