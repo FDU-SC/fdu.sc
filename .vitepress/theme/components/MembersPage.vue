@@ -2,9 +2,8 @@
 // The members page (members.md): advisors, current members grouped by the
 // year they entered, and alumni. Everything comes from the page frontmatter
 // (`advisors`, `members`, `alumni`); a section is skipped when its list is
-// missing or empty. A person without a `photo` is shown by the first
-// character of their name (or `initial`), set large and cropped by the tile
-// like the homepage wordmark. Photos are shown in their own colours.
+// missing or empty. Without a `photo`, the portrait shows the first
+// character of the person's name (or `initial`) centred in the circle.
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 
@@ -28,6 +27,8 @@ interface Member extends Person {
   role?: string
   major?: string
   focus?: string[]
+  email?: string
+  motto?: string
 }
 
 interface Alumnus {
@@ -41,9 +42,8 @@ const { frontmatter } = useData()
 const advisors = computed<Advisor[]>(() => frontmatter.value.advisors ?? [])
 const members = computed<Member[]>(() => frontmatter.value.members ?? [])
 
-// Seniors first, since they lead the team, and anyone without a `cohort`
-// last, unlabelled; within a year, members with a role (captain,
-// vice-captain) come first, everyone in the order written.
+// Newest cohorts first, unlabelled members last. Within each cohort,
+// members with a role come first, preserving the order within each group.
 const cohorts = computed(() => {
   const byYear = new Map<string, Member[]>()
   for (const m of members.value) {
@@ -52,7 +52,7 @@ const cohorts = computed(() => {
     byYear.get(y)!.push(m)
   }
   return [...byYear]
-    .sort(([a], [b]) => Number(!a) - Number(!b) || a.localeCompare(b))
+    .sort(([a], [b]) => b.localeCompare(a))
     .map(([year, list]) => ({ year, list: [...list.filter((m) => m.role), ...list.filter((m) => !m.role)] }))
 })
 
@@ -125,21 +125,27 @@ const HOME = 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2c2.8 2.7 4.2 6
               <img v-if="m.photo" :src="href(m.photo)" alt="" loading="lazy" />
               <span v-else class="glyph">{{ initialOf(m) }}</span>
             </div>
-            <h4 class="name">
-              <span>{{ m.name }}</span>
-              <span v-if="m.role" class="role">{{ m.role }}</span>
-              <span v-if="m.github || m.homepage" class="name-links">
-                <a v-if="m.github" :href="`https://github.com/${m.github}`" target="_blank" rel="noreferrer" :aria-label="`${m.name} 的 GitHub`">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" :d="GITHUB" /></svg>
-                </a>
-                <a v-if="m.homepage" :href="href(m.homepage)" :target="external(m.homepage) ? '_blank' : undefined" rel="noreferrer" :aria-label="`${m.name} 的个人主页`">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stroke" :d="HOME" /></svg>
-                </a>
-              </span>
-            </h4>
-            <p v-if="m.en" class="en">{{ m.en }}</p>
-            <p v-if="m.major" class="line">{{ m.major }}</p>
-            <p v-if="m.focus?.length" class="line muted">{{ m.focus.join('、') }}</p>
+            <div class="info">
+              <h4 class="name">
+                <span>{{ m.name }}</span>
+                <span v-if="m.role" class="role">{{ m.role }}</span>
+                <span v-if="m.github || m.homepage" class="name-links">
+                  <a v-if="m.github" :href="`https://github.com/${m.github}`" target="_blank" rel="noreferrer" :aria-label="`${m.name} 的 GitHub`">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" :d="GITHUB" /></svg>
+                  </a>
+                  <a v-if="m.homepage" :href="href(m.homepage)" :target="external(m.homepage) ? '_blank' : undefined" rel="noreferrer" :aria-label="`${m.name} 的个人主页`">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stroke" :d="HOME" /></svg>
+                  </a>
+                </span>
+              </h4>
+              <p v-if="m.en" class="en">{{ m.en }}</p>
+              <p v-if="m.major" class="line">{{ m.major }}</p>
+              <p v-if="m.focus?.length" class="line muted">{{ m.focus.join('、') }}</p>
+              <p v-if="m.email" class="line">
+                <a class="email" :href="`mailto:${m.email}`">{{ m.email }}</a>
+              </p>
+              <p v-if="m.motto" class="line muted">{{ m.motto }}</p>
+            </div>
           </li>
         </ul>
       </div>
@@ -273,16 +279,15 @@ const HOME = 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2c2.8 2.7 4.2 6
   object-fit: cover;
 }
 
-/* One character, larger than the circle and run well off its lower right
-   (a clear cut through the strokes, never a sliver), the way the hero sets
-   the wordmark big. */
+/* Fit the full em square inside the circular portrait. */
 .glyph {
   position: absolute;
-  left: 16cqw;
-  top: 20cqw;
-  font-size: 112cqw;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 55cqw;
   line-height: 1;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--vp-c-text-1);
   user-select: none;
 }
@@ -455,34 +460,48 @@ const HOME = 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2c2.8 2.7 4.2 6
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px 20px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.member {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.member .portrait {
+  align-self: start;
+}
+
+.member .info {
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 768px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 48px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 32px;
+  }
+
+  .member {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 20px;
   }
 }
 
-@media (min-width: 960px) {
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.email {
+  color: var(--vp-c-brand-1);
 }
 
-/* The text sits centred under the avatar. */
-.member {
-  text-align: center;
-}
-
-.member .name {
-  justify-content: center;
-  margin-top: 16px;
+.email:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* On wide screens the year becomes a large figure in its own column, held
