@@ -5,7 +5,7 @@
 //
 //   date:    2026 | 2026-11 | 2026-11-05   (how much you write is how much is shown)
 //   title:   what happened
-//   award:   the result, e.g. 一等奖; makes the event an award (solid marker)
+//   award:   a single prize or a list of prizes (solid marker)
 //   tag:     a short label next to the date, e.g. the competition's name
 //   details: a sentence or two (HTML allowed)
 //   link:    makes the title a link (a post, a news page...)
@@ -34,6 +34,7 @@ function normalize(e) {
   const external = /^[a-z][a-z\d+.-]*:/i.test(e.link ?? '')
   return {
     ...e,
+    awards: Array.isArray(e.award) ? e.award : e.award ? [e.award] : [],
     year,
     key: year * 10000 + month * 100 + day,
     when: month ? (day ? `${month} 月 ${day} 日` : `${month} 月`) : '',
@@ -70,7 +71,7 @@ const years = computed(() => {
             v-for="(e, i) in g.events"
             :key="`${e.key}-${e.title}`"
             class="event reveal"
-            :class="{ award: e.award, 'no-meta': !e.when && !e.tag }"
+            :class="{ award: e.awards.length > 0, 'no-meta': !e.when && !e.tag }"
             :style="{ '--delay': `${Math.min(i, 3) * 70}ms` }"
           >
             <span class="marker" aria-hidden="true" />
@@ -83,7 +84,7 @@ const years = computed(() => {
                 <a v-if="e.href" :href="e.href" :target="e.external ? '_blank' : undefined" :rel="e.external ? 'noreferrer' : undefined">{{ e.title }}</a>
                 <template v-else>{{ e.title }}</template>
               </h4>
-              <p v-if="e.award" class="prize">{{ e.award }}</p>
+              <p v-for="prize in e.awards" :key="prize" class="prize">{{ prize }}</p>
             </div>
             <p v-if="e.details" class="event-details" v-html="e.details" />
           </li>

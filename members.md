@@ -13,13 +13,15 @@ title: 成员
 #   research     可选。研究方向
 #   photo / github / homepage / initial  同下
 #
-# members 现役队员。按入学年份分组，年级高的在前；同一年级里，写了 role 的排在前面，其余按书写顺序：
+# members 现役队员。按入学年份从新到老分组；同一年级里，写了 role 的排在前面，其余按书写顺序：
 #   name      必填。姓名
 #   cohort    建议填。入学年份，如 2024；没写的人排在最后，不显示年级
 #   role      可选。队长、副队长等，显示在姓名旁边
 #   en        可选。英文名或拼音
 #   major     可选。专业
 #   focus     可选。方向，如 [MPI, 性能分析]
+#   email     Optional public email address.
+#   motto     Optional personal motto.
 #   photo     可选。照片，放在 public/members/ 下，写成 /members/zhangsan.jpg；正方形最合适，会裁成圆形。
 #             用 GitHub 头像就写 https://github.com/<用户名>.png?size=400
 #   initial   可选。没有照片时显示的那个字，默认是姓名的第一个字
@@ -43,8 +45,12 @@ title: 成员
 #     github: zhangsan
 members:
   - name: 张文治
+    en: AkiraSalvare
     cohort: 2024
     role: 队长
+    focus: [算子, DevOps, 推理全栈]
+    email: akira@fdu.sc
+    motto: Nya~
     github: AkiraSalvare
     photo: https://github.com/AkiraSalvare.png?size=400
   - name: 朱程炀

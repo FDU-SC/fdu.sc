@@ -97,7 +97,7 @@ const metrics = computed(() => {
   <div ref="root" class="HomeSections" :class="{ armed }">
     <section v-if="focus" class="block focus">
       <header class="head reveal">
-        <p class="kicker"><span class="idx">01</span>{{ focus.kicker }}</p>
+        <p class="kicker"><span class="idx" aria-hidden="true"></span>{{ focus.kicker }}</p>
         <h2 class="title" v-html="focus.title" />
         <p v-if="focus.lead" class="lead" v-html="focus.lead" />
       </header>
@@ -123,7 +123,7 @@ const metrics = computed(() => {
 
     <section v-if="tunnel" class="block tunnel">
       <div class="tunnel-copy reveal">
-        <p class="kicker"><span class="idx">02</span>{{ tunnel.kicker }}</p>
+        <p class="kicker"><span class="idx" aria-hidden="true"></span>{{ tunnel.kicker }}</p>
         <h2 class="title" v-html="tunnel.title" />
         <p class="lead" v-html="tunnel.details" />
         <p class="note">
@@ -145,7 +145,7 @@ const metrics = computed(() => {
     <section v-if="latest && latestPosts.length" class="block latest">
       <header class="latest-head reveal">
         <div>
-          <p class="kicker"><span class="idx">03</span>{{ latest.kicker }}</p>
+          <p class="kicker"><span class="idx" aria-hidden="true"></span>{{ latest.kicker }}</p>
           <h2 class="title" v-html="latest.title" />
         </div>
         <a class="latest-more" :href="withBase('/blog')">{{ latest.more ?? '查看全部文章' }}</a>
@@ -157,7 +157,7 @@ const metrics = computed(() => {
 
     <section v-if="timeline?.events?.length" class="block timeline">
       <header class="head reveal">
-        <p class="kicker"><span class="idx">04</span>{{ timeline.kicker }}</p>
+        <p class="kicker"><span class="idx" aria-hidden="true"></span>{{ timeline.kicker }}</p>
         <h2 class="title" v-html="timeline.title" />
         <p v-if="timeline.lead" class="lead" v-html="timeline.lead" />
       </header>
@@ -191,6 +191,7 @@ const metrics = computed(() => {
    click and for the one live figure. */
 .HomeSections {
   --sec-pad-x: 24px;
+  counter-reset: section;
 }
 
 @media (min-width: 640px) {
@@ -206,6 +207,7 @@ const metrics = computed(() => {
 }
 
 .block {
+  counter-increment: section;
   max-width: calc(var(--vp-layout-max-width) - 64px);
   margin: 0 auto;
   padding: 96px var(--sec-pad-x) 0;
@@ -249,7 +251,8 @@ const metrics = computed(() => {
   color: var(--vp-c-text-3);
 }
 
-.kicker .idx {
+.kicker .idx::before {
+  content: counter(section, decimal-leading-zero);
   color: var(--vp-c-text-1);
 }
 

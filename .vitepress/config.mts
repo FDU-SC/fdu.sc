@@ -22,6 +22,7 @@ export default defineConfig({
     // 48 px, for browsers that can't use an SVG favicon.
     ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
     ['link', { rel: 'alternate', type: 'application/atom+xml', title: BLOG.title, href: '/feed.xml' }],
   ],
   sitemap: { hostname: SITE_URL },
@@ -51,8 +52,8 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '博客', link: '/blog', activeMatch: '^/(blog|posts/)' },
-      // No members page yet, so this goes to the 404 page for now.
       { text: '成员', link: '/members' },
+      { text: '联系我们', link: '/contact-us' },
       { text: 'FOI', link: 'https://foi.fdu.sc/' },
       { text: 'Slides', link: 'https://slides.fdu.sc/' },
     ],
